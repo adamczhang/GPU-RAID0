@@ -6,6 +6,8 @@ and versions follow [Semantic Versioning](https://semver.org/). `scripts/release
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-07
+
 ### Added
 - `gpu-raid0` command: `cards`, `start`, `check`, `render`, `status`, `logs`, `stop`, `ls`, `bench`.
 - Serve any `.rad` model as N replicas with no config file (`--model`, `--gpus N`); exact cards or
@@ -22,3 +24,4 @@ and versions follow [Semantic Versioning](https://semver.org/). `scripts/release
 - Example profile for Qwen4-35B-A3B IQ4R-V4 with MTP.
 - Router tests on mock replicas, the personal-info check, and GitHub Actions for CI and releases.
 - Apache License 2.0; issue template and contribution guide.
+
