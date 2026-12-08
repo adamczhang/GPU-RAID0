@@ -1,0 +1,16 @@
+# Machine settings for GPU-RAID0: copy to ~/.config/gpu-raid0/config.toml (or point $GPU_RAID0_CONFIG
+# at it). It takes the same keys as a profile and sits under every profile and option:
+# command line > profile > this file > built-in defaults. Keep machine-specific paths here, not in
+# profiles. Relative paths are relative to this file's folder.
+
+# radiance = "/opt/radiance/build/bin/radiance"    # default: radiance on PATH, else ../Radiance/build/bin/radiance
+# radiance_home = "/opt/radiance/build/radiance_home"
+# model_dir = "/data/models/hf"                    # base for relative model paths in profiles
+# betterbench = "/opt/BetterBench"                 # for `gpu-raid0 bench`; default ../BetterBench
+# compact_report = "/opt/tools/restyle_report.py"  # optional script run on each results.html
+
+# card_order = [0, 2, 1, 3]        # preferred cards first (e.g. the fastest PCIe slots)
+# card_memory_mib = { 3 = 30720 }  # cap a card's VRAM (MiB), e.g. one that also drives a display
+
+# [env]                            # extra environment for every replica
+# LD_LIBRARY_PATH = "/opt/rocm/lib"

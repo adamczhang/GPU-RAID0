@@ -1,0 +1,36 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - name: Tag matches the package version
+        run: |
+          V="${GITHUB_REF_NAME#v}"
+          test "$(./gpu-raid0 --version)" = "gpu-raid0 $V"
+      - run: bash tests/run.sh
+      - run: scripts/check-private.sh
+      - name: Release notes from CHANGELOG.md
+        run: |
+          V="${GITHUB_REF_NAME#v}"
+          awk -v v="$V" '$0 ~ "^## \\[" v "\\]" {on=1; next} on && /^## \[/ {exit} on' CHANGELOG.md > notes.md
+          test -s notes.md
+      - name: Publish the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V="${GITHUB_REF_NAME#v}"
+          PRE=""; case "$V" in *-*) PRE="--prerelease";; esac
+          git archive --format=tar.gz --prefix="GPU-RAID0-$V/" -o "GPU-RAID0-$V.tar.gz" "$GITHUB_REF_NAME"
+          gh release create "$GITHUB_REF_NAME" "GPU-RAID0-$V.tar.gz" --title "GPU-RAID0 $V" --notes-file notes.md $PRE

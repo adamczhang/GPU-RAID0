@@ -1,0 +1,28 @@
+# GPU-RAID0 profile: every key is optional except model (or template); command-line options win.
+# model = "/path/to/model.rad"        # any .rad the radiance build can serve at TP1
+# template = "my-tp1.yaml"            # or: a working Radiance config to clone per replica
+# name = "mymodel"                    # unit names gpu-raid0-<name>-w0.service ..., default: model file name
+# radiance = "/opt/radiance/build/bin/radiance"
+# gpus = 4                            # replica count, taken in card_order; or:
+# cards = [0, 2]                      # exact cards; [[0, 2], [1, 3]] = two TP2 replicas
+# card_order = [0, 2, 1, 3]           # e.g. cards in the fastest PCIe slots first
+# slots = 32                          # max-num-seqs a replica
+# card_memory_mib = { 3 = 30720 }     # cap one card's VRAM use (MiB)
+# gateway_host = "127.0.0.1"         # 0.0.0.0 serves the network: set api_key_env too
+# api_key_env = "RAID_KEY"           # require the key in this environment variable
+# gateway_port = 8090
+# worker_base_port = 8111
+# load_ram_gib = 0
+# settle_seconds = 10
+#
+# [model_options]                     # Radiance per-model options (YAML keys)
+# kv-cache-dtype = "i8"
+# num-speculative-tokens = 2
+#
+# [memory] / [scheduler] / [server]   # Radiance top-level sections, passed through
+#
+# [router]
+# affinity = true                     # continuing conversations return to their replica
+# load_slack = 1.25
+# queue_when_full = true              # FIFO queue in the router when every slot is busy
+# retry_busy = true

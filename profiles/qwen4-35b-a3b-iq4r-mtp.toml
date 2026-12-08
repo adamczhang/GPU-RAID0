@@ -1,0 +1,21 @@
+# Qwen4-35B-A3B IQ4R-V4 with its MTP head (Hugging Face: davetha/Qwen4-35B-A3B-Radiance-IQ4R-V4),
+# tuned on Radeon AI PRO R9700 cards (32 GiB): one card c64 = 1,700 tok/s;
+# 4 cards c128 = 5,077, c256 = 6,800 tok/s.
+#   gpu-raid0 start --profile profiles/qwen4-35b-a3b-iq4r-mtp.toml [--gpus 2]
+# The model path is relative to model_dir in your config file (see profiles/config.example.toml),
+# or give the file with --model.
+name = "qwen4-35b"
+model = "davetha/Qwen4-35B-A3B-Radiance-IQ4R-V4/qwen4-35b-a3b-iq4r-v4.rad"
+slots = 64                         # max-num-seqs a replica = router slots a replica
+
+[model_options]                    # any Radiance per-model option, as in its YAML config
+aliases = ["default"]
+kv-cache-dtype = "i8"
+max-model-len = 200000
+num-speculative-tokens = 2
+prefix-cache-mib = 2048
+checkpoint-slots = 0
+mm-max-patches = 0
+
+[memory]
+gpu-headroom-mib = 768

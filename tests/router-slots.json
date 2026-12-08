@@ -1,0 +1,1 @@
+{"listen_host":"127.0.0.1","listen_port":9191,"workers":[{"name":"a","port":9121,"slots":4},{"name":"b","port":9122,"slots":4}],"affinity":true,"load_slack":1.25,"retry_busy":true,"health_interval":0.5,"queue_when_full":true,"queue_timeout_s":30}

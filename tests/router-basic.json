@@ -1,0 +1,1 @@
+{"listen_host":"127.0.0.1","listen_port":9190,"workers":[{"name":"a","port":9101},{"name":"b","port":9102},{"name":"busy","port":9103},{"name":"dead","port":9104}],"affinity":true,"load_slack":1.25,"retry_busy":true,"health_interval":0.5}

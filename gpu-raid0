@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# GPU-RAID0 command: any Radiance model as N side-by-side replicas behind one API port.
+ROOT=$(dirname "$(readlink -f "$0")")
+PYTHONPATH="$ROOT${PYTHONPATH:+:$PYTHONPATH}" exec python3 -m gpu_raid0 "$@"
