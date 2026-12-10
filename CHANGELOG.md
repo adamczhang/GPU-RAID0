@@ -6,6 +6,8 @@ and versions follow [Semantic Versioning](https://semver.org/). `scripts/release
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-10
+
 ### Documentation
 
 - Document the 4,096-token BigCodeBench comparison with Radiance Looper and four R9700s at
