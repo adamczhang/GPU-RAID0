@@ -218,6 +218,9 @@ It records GPU telemetry and run notes, and titles the report `<model> --Ncard G
 BetterBench is found from `--betterbench`, `$GPU_RAID0_BETTERBENCH`, the machine config, or
 `../BetterBench`. Reports go to its `runs/` folder.
 
+The [BigCodeBench comparison](docs/bigcodebench.md) runs four TP1 Qwen4 replicas at C128 on
+one shared pinned n-gram table and compares Radiance Looper on and off.
+
 ## Limits
 
 - **Each replica holds its own copy of the model and its own KV cache.** Radiance sizes the KV

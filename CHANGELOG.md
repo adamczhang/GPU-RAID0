@@ -6,6 +6,12 @@ and versions follow [Semantic Versioning](https://semver.org/). `scripts/release
 
 ## [Unreleased]
 
+### Documentation
+
+- Document the 4,096-token BigCodeBench comparison with Radiance Looper and four R9700s at
+  C128. Include the shared pinned n-gram configuration and the measured accuracy, throughput,
+  and request-run wall time. [Benchmark results and setup](https://github.com/adamczhang/GPU-RAID0/blob/main/docs/bigcodebench.md)
+
 ## [1.0.0] - 2026-12-07
 
 ### Added
